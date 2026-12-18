@@ -165,7 +165,7 @@ h1{
     <div class="bubble notail">
       <div class="rules-title">правила</div>
       <ul class="rules">
-        <li><img class="emo" src="e/pink_heart.png" alt=""><span>20 вопросов, максимум 100 баллов</span></li>
+        <li><img class="emo" src="e/pink_heart.png" alt=""><span>19 вопросов, максимум 96 баллов</span></li>
         <li><img class="emo" src="e/sparkles.png" alt=""><span>сколько стоит вопрос, написано прямо рядом с ним</span></li>
         <li><img class="emo" src="e/check_mark_button.png" alt=""><span>правильный ответ — 4 балла</span></li>
         <li><img class="emo" src="e/two_hearts.png" alt=""><span>где написано «можно выбрать несколько»: каждый верный вариант +4, каждый неверный −4. меньше нуля за вопрос не уйдёшь, но и халявы не будет</span></li>
@@ -235,12 +235,10 @@ h1{
 /* ===================== ПРИЗ =====================
    код хранится в перевёрнутом base64, чтобы его не было видно в коде страницы.
    сейчас тут "woof". */
-const PRIZE = atob("==gZv92d".split("").reverse().join(""));
+const PRIZE = atob("=olNRNzMtIjUX1kStcTOK1kStYTUEdDNt0kNWJTT".split("").reverse().join(""));
 
 /* ===================== ВОПРОСЫ ===================== */
 const Q = [
- {t:"когда я начала работать по профессии (филолог, лингвист, переводчик, педагог)?",
-  o:["14 декабря 2024","3 декабря 2025","20 января 2024","28 ноября 2024","25 ноября 2025"],a:[3]},
  {t:"как звали моего первого ученика?",s:"можно искать в нашей переписке",
   o:["Катя","Полина","Богдан","Яна","Аня"],a:[1]},
  {t:"какое было моё первое слово?",
@@ -351,9 +349,9 @@ function check(){
 function finish(){
   $("bar").style.width="100%";
   show("s-result");
-  const pct=Math.round(total/100*100);
+  const MAX=Q.reduce((x,q)=>x+maxOf(q),0); const pct=Math.round(total/MAX*100);
   let n=0; const t=setInterval(()=>{n=Math.min(total,n+2);$("rnum").textContent=n;if(n>=total)clearInterval(t);},30);
-  $("rpct").textContent=`${total} из 100 · ${pct}%`;
+  $("rpct").textContent=`${total} из ${MAX} · ${pct}%`;
   $("rtext").innerHTML = pct>=90 ? `ты самый настоящий. сомнений нет ${E("smiling_face_with_hearts")}`
     : pct>=70 ? `настоящий, но домашку ещё поделать придётся ${E("two_hearts")}`
     : pct>=50 ? `хм. настоящесть под вопросом, будем работать ${E("growing_heart")}`
